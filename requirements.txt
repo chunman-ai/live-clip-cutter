@@ -1,0 +1,4 @@
+Pillow>=10.0.0
+numpy>=1.24.0
+# 可选：像素级 OCR 字幕坐标实测
+# rapidocr_onnxruntime>=1.3.0
