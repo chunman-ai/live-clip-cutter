@@ -1,0 +1,62 @@
+{
+  "id": "CLIP001",
+  "stage": "pack",
+  "structure_version": "v4.0.0",
+  "category": "cotton",
+  "date": "2026-12-25",
+  "account": "ACCOUNT_A",
+  "duration": 20.03,
+  "support": false,
+  "mix": true,
+  "product_link": "1号链接=展示款加厚外套（内搭为搭配示意）",
+  "hook_type": "场景冲突",
+  "main_selling_point": "防风袖口+整张棉",
+  "sub_selling_points": "正肩显背薄/可套袋机洗",
+  "model_info": "158cm/150斤/XL",
+  "model_weight_jin": 150,
+  "audio_visual_match": true,
+  "title": {
+    "text": "130斤以上怕冷\n防风外套怎么选？",
+    "start": 0.0,
+    "end": 3.0,
+    "bbox": [
+      110,
+      200,
+      970,
+      360
+    ],
+    "lines": 2,
+    "chars": 15
+  },
+  "subtitles": {
+    "font_px": 60,
+    "max_lines": 2,
+    "max_chars_per_line": 14,
+    "x_min": 120,
+    "x_max": 960,
+    "bottom_max": 1440,
+    "all_above_1470": true
+  },
+  "cards": [
+    {
+      "type": "evidence",
+      "text": "150斤穿XL·不勒肚子",
+      "start": 10.0,
+      "end": 11.6,
+      "bbox": [
+        160,
+        1150,
+        900,
+        1290
+      ],
+      "lines": 1
+    }
+  ],
+  "first_cue": "130斤以上怕冷，冬天穿防风外套总显壮怎么办？",
+  "cta": "身高体重打评论区，我帮你看码",
+  "evidence_shots": [
+    "拉扯防风袖口",
+    "转身180°"
+  ],
+  "reviewer": "待复核"
+}

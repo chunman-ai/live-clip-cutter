@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "live-clip-cutter pack_meta v2.5.3",
+  "type": "object",
+  "required": [
+    "id", "stage", "duration", "title", "subtitles", "cards",
+    "first_cue", "cta", "model_info", "evidence_shots",
+    "category", "audio_visual_match", "model_weight_jin"
+  ],
+  "properties": {
+    "id": {"type": "string", "pattern": "^CLEAN[0-9]{3,4}$"},
+    "stage": {"const": "pack"},
+    "structure_version": {"type": "string", "default": "v2.5.3"},
+    "category": {"type": "string", "enum": ["cotton", "down", "dress", "other"]},
+    "duration": {"type": "number", "minimum": 1},
+    "support": {"type": "boolean", "default": false},
+    "mix": {"type": "boolean", "default": false},
+    "product_link": {"type": "string"},
+    "model_info": {"type": "string", "minLength": 4},
+    "model_weight_jin": {"type": "number", "minimum": 60, "maximum": 300},
+    "audio_visual_match": {"type": "boolean"},
+    "title": {
+      "type": "object",
+      "required": ["text", "start", "end", "bbox", "lines", "chars"],
+      "properties": {
+        "text": {"type": "string", "minLength": 4},
+        "start": {"type": "number", "minimum": 0, "maximum": 0.3},
+        "end": {"type": "number", "minimum": 0.5, "maximum": 3.2},
+        "bbox": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+        "lines": {"type": "integer", "minimum": 1, "maximum": 2},
+        "chars": {"type": "integer", "minimum": 4, "maximum": 18}
+      }
+    },
+    "subtitles": {
+      "type": "object",
+      "required": ["font_px", "max_lines", "max_chars_per_line", "x_min", "x_max", "bottom_max", "all_above_1470"],
+      "properties": {
+        "font_px": {"type": "integer", "minimum": 58},
+        "max_lines": {"type": "integer", "minimum": 1, "maximum": 2},
+        "max_chars_per_line": {"type": "integer", "minimum": 1, "maximum": 14},
+        "x_min": {"type": "integer", "minimum": 0},
+        "x_max": {"type": "integer", "maximum": 1080},
+        "bottom_max": {"type": "integer", "maximum": 1470},
+        "all_above_1470": {"const": true}
+      }
+    },
+    "cards": {
+      "type": "array",
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type", "text", "start", "end", "bbox", "lines"],
+        "properties": {
+          "type": {"type": "string", "enum": ["evidence", "size", "product", "other"]},
+          "text": {"type": "string", "minLength": 2},
+          "start": {"type": "number", "minimum": 0},
+          "end": {"type": "number", "minimum": 0},
+          "bbox": {"type": "array", "items": {"type": "number"}, "minItems": 4, "maxItems": 4},
+          "lines": {"type": "integer", "minimum": 1, "maximum": 2}
+        }
+      }
+    },
+    "first_cue": {"type": "string", "minLength": 6},
+    "cta": {"type": "string", "minLength": 4},
+    "evidence_shots": {"type": "array", "minItems": 2, "items": {"type": "string"}}
+  }
+}
